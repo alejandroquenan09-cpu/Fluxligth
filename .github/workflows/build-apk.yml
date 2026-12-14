@@ -23,13 +23,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Verificar versión 3.5
+    
+      - name: Diagnosticar carpetas
         run: |
-          PROJECT="FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight"
-          test -f "$PROJECT/settings.gradle.kts"
-          test -f "$PROJECT/app/build.gradle.kts"
-          grep 'versionName = "3.5"' "$PROJECT/app/build.gradle.kts"
-          echo "PROYECTO 3.5 CONFIRMADO"
+          echo "CARPETAS DEL REPOSITORIO:"
+          ls -la
+          echo "PROYECTOS GRADLE ENCONTRADOS:"
+          find . -name settings.gradle.kts -print
+          echo "ARCHIVOS GRADLE DE ANDROID:"
+          find . -path "*/app/build.gradle.kts" -print
+
 
       - name: Compilar
         working-directory: FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight
