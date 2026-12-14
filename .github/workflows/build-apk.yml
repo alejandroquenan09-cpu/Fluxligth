@@ -1,36 +1,8 @@
-name: Compilar FluxLight APK
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Compilar APK
-        working-directory: FluxLight_DevBuild_v2_RAIZ_CORRECTA
+      - name: Diagnosticar estructura
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Guardar APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: FluxLight-APK
-          path: FluxLight_DevBuild_v2_RAIZ_CORRECTA/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          echo "ESTRUCTURA DEL PROYECTO"
+          find . -maxdepth 8 -type f \( \
+            -name gradlew -o \
+            -name settings.gradle -o \
+            -name settings.gradle.kts \
+          \) -print
