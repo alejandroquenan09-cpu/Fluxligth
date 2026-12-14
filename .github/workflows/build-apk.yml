@@ -3,8 +3,7 @@ name: Compilar FluxLight APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +23,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Diagnosticar estructura
+      - name: Verificar proyecto
         run: |
-          echo "ESTRUCTURA DEL PROYECTO"
-          find . -maxdepth 8 -type f \( -name gradlew -o -name settings.gradle -o -name settings.gradle.kts \) -print
+          ls -la FluxLight_DevBuild_v2_RAIZ_CORRECTA/FluxLight_v1/FluxLight
+          find FluxLight_DevBuild_v2_RAIZ_CORRECTA/FluxLight_v1/FluxLight -maxdepth 2 -type f
+
+      - name: Compilar APK
+        working-directory: FluxLight_DevBuild_v2_RAIZ_CORRECTA/FluxLight_v1/FluxLight
+        run: |
+          gradle assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FluxLight-APK
+          path: FluxLight_DevBuild_v2_RAIZ_CORRECTA/FluxLight_v1/FluxLight/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
