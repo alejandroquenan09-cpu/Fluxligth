@@ -1,0 +1,16 @@
+FLUX LIGHT DEV BUILD V2 — IMPORTACIÓN CORRECTA
+
+IMPORTANTE: este ZIP ya está organizado para la RAÍZ del repositorio GitHub.
+
+1. Descomprime este ZIP.
+2. Entra a la carpeta descomprimida.
+3. Sube TODO su contenido directamente a la raíz del repositorio FluxLight.
+4. Acepta reemplazar los archivos existentes cuando GitHub te lo permita.
+5. NO subas la carpeta contenedora como una subcarpeta adicional.
+6. Verifica que estas rutas existan en la raíz del repositorio:
+   .github/workflows/build-apk.yml
+   FluxLight_v1/FluxLight/app/src/main/java/com/luces/musica/MainActivity.kt
+   FluxLight_v1/FluxLight/app/src/main/java/com/luces/musica/LightService.kt
+   FluxLight_v1/FluxLight/app/src/main/java/com/luces/musica/AudioFeatureAnalyzer.kt
+
+La versión Android está configurada como 3.3 (versionCode 8). La pestaña Developer se crea en MainActivity.kt.
