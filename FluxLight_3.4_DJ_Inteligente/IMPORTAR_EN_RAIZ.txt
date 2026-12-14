@@ -1,0 +1,16 @@
+FLUX LIGHT 3.4 — IMPORTACIÓN EN LA RAÍZ DEL REPOSITORIO
+
+1. Descomprime este ZIP.
+2. Sube TODO su contenido directamente a la raíz del repositorio GitHub.
+3. Acepta reemplazar los archivos existentes.
+4. Comprueba que existan estas rutas:
+   .github/workflows/build-apk.yml
+   FluxLight_v1/FluxLight/app/src/main/java/com/luces/musica/MainActivity.kt
+   FluxLight_v1/FluxLight/app/src/main/java/com/luces/musica/LightService.kt
+   FluxLight_v1/FluxLight/app/src/main/java/com/luces/musica/AudioFeatureAnalyzer.kt
+5. En GitHub abre Actions y ejecuta "Build Flux Light APK".
+6. Descarga el artefacto "FluxLight-APK" cuando el workflow termine correctamente.
+
+Versión Android: 3.4 (versionCode 9).
+La consola DJ se abre al girar el teléfono a horizontal y también está disponible en la pestaña DJ.
+El estrobo de los pads está limitado a 2 Hz.
