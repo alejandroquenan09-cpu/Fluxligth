@@ -3,7 +3,8 @@ name: Compilar FluxLight APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -23,16 +24,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-          - name: Verificar carpetas
+      - name: Encontrar proyecto
+        id: proyecto
+        shell: bash
         run: |
-          find FluxLight_3.4_DJ_Inteligente -maxdepth 5 -type f
+          find FluxLight_3.4_DJ_Inteligente -name settings.gradle.kts -print
 
       - name: Compilar APK
-        run: gradle assembleDebug
+        shell: bash
+        run: |
+          PROJECT=$(dirname "$(find FluxLight_3.4_DJ_Inteligente -name settings.gradle.kts -print -quit)")
+          if [ -z "$PROJECT" ] || [ ! -f "$PROJECT/app/build.gradle.kts" ]; then
+            echo "No se encontró el proyecto Android válido."
+            exit 1
+          fi
+          echo "Compilando: $PROJECT"
+          cd "$PROJECT"
+          gradle assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: FluxLight-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: FluxLight-3.4-APK
+          path: FluxLight_3.4_DJ_Inteligente/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
