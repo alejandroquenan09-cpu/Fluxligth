@@ -23,24 +23,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-    
-      - name: Diagnosticar carpetas
+      - name: Verificar versión 3.5
         run: |
-          echo "CARPETAS DEL REPOSITORIO:"
-          ls -la
-          echo "PROYECTOS GRADLE ENCONTRADOS:"
-          find . -name settings.gradle.kts -print
-          echo "ARCHIVOS GRADLE DE ANDROID:"
-          find . -path "*/app/build.gradle.kts" -print
+          PROJECT="FluxLight_3.5_DJ_Console/FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight"
+          test -f "$PROJECT/settings.gradle.kts"
+          test -f "$PROJECT/app/build.gradle.kts"
+          grep 'versionName = "3.5"' "$PROJECT/app/build.gradle.kts"
+          echo "VERSION 3.5 CONFIRMADA"
 
-
-      - name: Compilar
-        working-directory: FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight
+      - name: Compilar APK
+        working-directory: FluxLight_3.5_DJ_Console/FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight
         run: gradle assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: FluxLight-3.5-APK
-          path: FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight/app/build/outputs/apk/debug/*.apk
+          path: FluxLight_3.5_DJ_Console/FluxLight_3.4_DJ_Inteligente/FluxLight_v1/FluxLight/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
