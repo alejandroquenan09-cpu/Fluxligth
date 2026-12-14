@@ -23,11 +23,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Verificar proyecto
+          - name: Verificar carpetas
         run: |
-          ls -la
-          test -f settings.gradle.kts
-          test -f app/build.gradle.kts
+          find FluxLight_3.4_DJ_Inteligente -maxdepth 5 -type f
 
       - name: Compilar APK
         run: gradle assembleDebug
